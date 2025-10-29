@@ -1,0 +1,20 @@
+name: 构建并部署到 GitHub Pages
+
+on:
+  push:
+    branches: [ main ]  # 仅在 main 分支推送时触发
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4  # 拉取仓库代码
+      - uses: actions/setup-node@v4  # 配置 Node.js 环境
+        with:
+          node-version: '18'  # 选择项目使用的 Node 版本
+      - run: npm install  # 安装项目依赖
+      - run: npm run build  # 执行构建命令（若用 yarn 则替换为 yarn build）
+      - uses: peaceiris/actions-gh-pages@v3  # 部署到 GitHub Pages
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist  # 构建产物的目录（Vue 项目默认是 dist，React 是 build，根据实际调整）
